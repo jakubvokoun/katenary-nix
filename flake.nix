@@ -1,5 +1,6 @@
 {
-  description = "Katenary - Convert docker and podman compose to a configurable Helm Chart";
+  description =
+    "Katenary - Convert docker and podman compose to a configurable Helm Chart";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -11,15 +12,12 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         katenary = pkgs.callPackage ./default.nix { };
-      in
-      {
+      in {
         packages = {
           default = katenary;
           katenary = katenary;
         };
 
-        apps.default = flake-utils.lib.mkApp {
-          drv = katenary;
-        };
+        apps.default = flake-utils.lib.mkApp { drv = katenary; };
       });
 }
