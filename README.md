@@ -32,6 +32,12 @@ Once installed, use katenary to convert Docker Compose files to Helm charts:
 katenary convert docker-compose.yml
 ```
 
+Or run directly without installing:
+
+```bash
+nix run github:jakubvokoun/katenary-nix -- convert -c docker-compose.yml -o ./charts
+```
+
 For more usage information, see the [official documentation](https://repo.katenary.io/Katenary/katenary).
 
 ## Building from Source
